@@ -1,5 +1,5 @@
 import pandas as pd
-import pkg_resources
+import importlib_resources
 import numpy as np
 import os
 from os.path import dirname, exists, expanduser, isdir, join, splitext
@@ -56,7 +56,7 @@ def load_penguins(return_X_y=False,drop_na = False):
       {'Adelie': 152, 'Gentoo': 124, 'Chinstrap': 68}
       """
 
-    stream = pkg_resources.resource_stream(__name__, 'data/penguins.csv')
+    stream = importlib_resources.files(__name__).joinpath('data/penguins.csv')
     penguins = pd.read_csv(stream)
     if return_X_y:
         if drop_na:
@@ -123,6 +123,6 @@ def load_penguins_raw():
       >>> dict(pd.value_counts(penguins_raw.Species))
       {'Adelie Penguin (Pygoscelis adeliae)': 152, 'Gentoo penguin (Pygoscelis papua)': 124, 'Chinstrap penguin (Pygoscelis antarctica)': 68}
       """
-    stream = pkg_resources.resource_stream(__name__, 'data/penguins-raw.csv')
+    stream = importlib_resources.files(__name__).joinpath('data/penguins-raw.csv')
     penguins_raw = pd.read_csv(stream)
     return penguins_raw
